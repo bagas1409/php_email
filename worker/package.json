@@ -1,0 +1,12 @@
+{
+  "name": "payloads-email-worker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloudflare Email Worker untuk meneruskan email masuk ke webhook PHP",
+  "dependencies": {
+    "postal-mime": "^2.2.5"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}

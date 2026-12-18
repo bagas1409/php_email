@@ -1,0 +1,7 @@
+name = "payloads-email-worker"
+main = "email-worker.js"
+compatibility_date = "2025-12-01"
+
+# Secret environment variables (pasang via CLI agar tidak tersimpan di file ini):
+#   npx wrangler secret put WEBHOOK_URL
+#   npx wrangler secret put WEBHOOK_SECRET

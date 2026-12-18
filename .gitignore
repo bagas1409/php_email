@@ -1,0 +1,5 @@
+# Abaikan file sensitif dan dependencies
+.env
+node_modules/
+worker/node_modules/
+public/assets/css/style.css
