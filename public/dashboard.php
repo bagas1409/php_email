@@ -66,16 +66,16 @@ require_once __DIR__ . '/../includes/header.php';
         <p class="text-sm text-[#202734]/75 mt-1">Ringkasan akun dan aktivitas inbox email kamu.</p>
     </div>
 
-    <div class="flex items-center gap-3">
+    <div class="flex flex-col sm:flex-row w-full sm:w-auto items-stretch sm:items-center gap-3">
         <a
             href="./emails.php"
-            class="px-4 py-2.5 rounded-lg bg-[#25343F] hover:bg-[#BFC9D1] hover:text-[#202734] text-[#F3F4F4] text-sm font-semibold transition"
+            class="px-4 py-2.5 rounded-lg bg-[#25343F] hover:bg-[#BFC9D1] hover:text-[#202734] text-[#F3F4F4] text-sm font-semibold text-center transition"
         >
             + Buat Alamat Email
         </a>
         <a
             href="./inbox.php"
-            class="px-4 py-2.5 rounded-lg bg-[#EC5F0A] hover:opacity-90 text-white text-sm font-semibold transition"
+            class="px-4 py-2.5 rounded-lg bg-[#EC5F0A] hover:opacity-90 text-white text-sm font-semibold text-center transition"
         >
             Buka Inbox
         </a>
@@ -119,7 +119,28 @@ require_once __DIR__ . '/../includes/header.php';
             Belum ada email masuk. Buat alamat email di <a href="./emails.php" class="text-[#EC5F0A] font-semibold hover:underline">Menu Email</a> terlebih dahulu.
         </div>
     <?php else: ?>
-        <div class="overflow-x-auto">
+        <!-- Tampilan Mobile (Card List) -->
+        <div class="md:hidden divide-y divide-slate-200">
+            <?php foreach ($recentMessages as $msg): ?>
+                <a href="./inbox.php?open=<?= (int) $msg['id'] ?>" class="block p-4 hover:bg-slate-50 transition">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <?php if (!$msg['is_read']): ?>
+                            <span class="inline-block px-2 py-0.5 text-xs font-semibold rounded-full bg-[#EC5F0A]/15 text-[#EC5F0A]">Baru</span>
+                        <?php else: ?>
+                            <span class="inline-block px-2 py-0.5 text-xs font-medium rounded-full bg-slate-200 text-slate-600">Dibaca</span>
+                        <?php endif; ?>
+                        <span class="text-xs text-[#202734]/65"><?= e(formatDate($msg['received_at'])) ?></span>
+                    </div>
+                    <p class="text-sm font-semibold text-[#202734] truncate"><?= e($msg['subject'] ?: '(Tanpa Subjek)') ?></p>
+                    <p class="text-xs text-[#202734]/80 truncate mt-0.5">
+                        Dari: <?= e($msg['from_name'] !== '' ? $msg['from_name'] : $msg['from_address']) ?> &bull; Ke: <?= e($msg['to_address']) ?>
+                    </p>
+                </a>
+            <?php endforeach; ?>
+        </div>
+
+        <!-- Tampilan Desktop (Table) -->
+        <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm">
                 <thead>
                     <tr class="bg-slate-100 text-[#202734]/75 border-b border-slate-200">

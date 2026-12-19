@@ -10,6 +10,15 @@ document.addEventListener('DOMContentLoaded', () => {
         return div.innerHTML;
     };
 
+    // 0. Toggle menu mobile di header
+    const btnMobileMenu = document.getElementById('btnMobileMenu');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (btnMobileMenu && mobileMenu) {
+        btnMobileMenu.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    }
+
     // 1. Generate prefix acak di halaman Menu Email (emails.php)
     const btnRandomPrefix = document.getElementById('btnRandomPrefix');
     const prefixInput = document.getElementById('prefixInput');
@@ -52,6 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const mailboxFilter = document.getElementById('mailboxFilter');
     const btnRefresh = document.getElementById('btnRefreshInbox');
     const tableBody = document.getElementById('inboxTableBody');
+    const mobileList = document.getElementById('inboxMobileList');
 
     const modal = document.getElementById('messageModal');
     const modalSubject = document.getElementById('modalSubject');
@@ -85,6 +95,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     </td>
                 </tr>
             `;
+            if (mobileList) {
+                mobileList.innerHTML = `
+                    <div class="py-10 px-4 text-center text-sm text-[#202734]/65">
+                        Belum ada email masuk untuk pilihan ini.
+                    </div>
+                `;
+            }
             return;
         }
 
@@ -123,6 +140,41 @@ document.addEventListener('DOMContentLoaded', () => {
                 </tr>
             `;
         }).join('');
+
+        if (mobileList) {
+            mobileList.innerHTML = messages.map((msg) => {
+                const statusBadge = msg.is_read
+                    ? '<span class="inline-block px-2 py-0.5 text-xs font-medium rounded-full bg-slate-200 text-slate-600">Dibaca</span>'
+                    : '<span class="inline-block px-2 py-0.5 text-xs font-semibold rounded-full bg-[#EC5F0A]/15 text-[#EC5F0A]">Baru</span>';
+
+                const cardBg = msg.is_read ? '' : 'bg-[#EFECD7]/35';
+                const senderText = msg.from_name ? `${msg.from_name} (${msg.from_address})` : msg.from_address;
+
+                return `
+                    <div class="p-4 space-y-2.5 ${cardBg}">
+                        <div class="flex items-center justify-between gap-2">
+                            ${statusBadge}
+                            <span class="text-xs text-[#202734]/65">${escapeHtml(msg.received_at)}</span>
+                        </div>
+                        <div>
+                            <button type="button" data-open-msg="${msg.id}" class="text-left text-sm font-semibold text-[#202734] hover:text-[#EC5F0A] break-words cursor-pointer">
+                                ${escapeHtml(msg.subject)}
+                            </button>
+                            <p class="text-xs text-[#202734]/80 mt-0.5 break-all">Dari: ${escapeHtml(senderText)}</p>
+                            <p class="text-xs text-[#202734]/65 break-all">Ke: ${escapeHtml(msg.to_address)}</p>
+                        </div>
+                        <div class="flex items-center gap-2 pt-1">
+                            <button type="button" data-open-msg="${msg.id}" class="flex-1 px-3 py-2 rounded-lg bg-[#25343F] hover:bg-[#EC5F0A] text-[#F3F4F4] text-xs font-semibold transition cursor-pointer">
+                                Baca
+                            </button>
+                            <button type="button" data-del-msg="${msg.id}" class="px-3 py-2 rounded-lg border border-red-300 text-red-600 hover:bg-red-600 hover:text-white text-xs font-semibold transition cursor-pointer">
+                                Hapus
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
     };
 
     const loadMessages = async () => {
@@ -195,7 +247,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    tableBody.addEventListener('click', (e) => {
+    inboxContainer.addEventListener('click', (e) => {
         const openBtn = e.target.closest('[data-open-msg]');
         if (openBtn) {
             openMessage(openBtn.getAttribute('data-open-msg'));

@@ -124,7 +124,7 @@ require_once __DIR__ . '/../includes/header.php';
         <?= csrfField() ?>
         <input type="hidden" name="action" value="create">
 
-        <div class="flex-1 flex rounded-lg border border-slate-700 bg-[#F3F4F4] overflow-hidden focus-within:ring-2 focus-within:ring-[#EC5F0A]">
+        <div class="flex-1 min-w-0 flex rounded-lg border border-slate-700 bg-[#F3F4F4] overflow-hidden focus-within:ring-2 focus-within:ring-[#EC5F0A]">
             <input
                 type="text"
                 id="prefixInput"
@@ -132,9 +132,9 @@ require_once __DIR__ . '/../includes/header.php';
                 value="<?= e($prefixInput) ?>"
                 maxlength="50"
                 placeholder="Nama prefix (kosongkan untuk acak)"
-                class="w-full bg-transparent px-3.5 py-2.5 text-sm text-[#202734] placeholder-slate-500 focus:outline-none"
+                class="w-full min-w-0 bg-transparent px-3.5 py-2.5 text-sm text-[#202734] placeholder-slate-500 focus:outline-none"
             >
-            <span class="inline-flex items-center px-3.5 bg-slate-200 text-sm font-medium text-[#202734] border-l border-slate-300">
+            <span class="shrink-0 inline-flex items-center px-2.5 sm:px-3.5 bg-slate-200 text-xs sm:text-sm font-medium text-[#202734] border-l border-slate-300">
                 @<?= e($emailDomain) ?>
             </span>
         </div>
@@ -166,7 +166,54 @@ require_once __DIR__ . '/../includes/header.php';
             Kamu belum memiliki alamat email. Buat satu alamat di form atas untuk mulai menerima email.
         </div>
     <?php else: ?>
-        <div class="overflow-x-auto">
+        <!-- Tampilan Mobile (Card List) -->
+        <div class="md:hidden divide-y divide-slate-200">
+            <?php foreach ($mailboxes as $mb): ?>
+                <div class="p-4 space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="font-semibold text-sm text-[#202734] break-all"><?= e($mb['address']) ?></p>
+                            <p class="text-xs text-[#202734]/65 mt-0.5">
+                                <?= (int) $mb['total_messages'] ?> pesan
+                                <?php if ((int) $mb['unread_messages'] > 0): ?>
+                                    &bull; <span class="font-semibold text-[#EC5F0A]"><?= (int) $mb['unread_messages'] ?> baru</span>
+                                <?php endif; ?>
+                                &bull; <?= e(formatDate($mb['created_at'])) ?>
+                            </p>
+                        </div>
+                        <button
+                            type="button"
+                            data-copy="<?= e($mb['address']) ?>"
+                            class="copy-btn shrink-0 px-2.5 py-1 text-xs rounded border border-slate-300 bg-[#F3F4F4] hover:bg-[#BFC9D1] text-[#202734] transition cursor-pointer"
+                        >
+                            Copy
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <a
+                            href="./inbox.php?mailbox_id=<?= (int) $mb['id'] ?>"
+                            class="flex-1 text-center px-3 py-2 rounded-lg bg-[#25343F] hover:bg-[#EC5F0A] text-[#F3F4F4] text-xs font-semibold transition"
+                        >
+                            Buka Inbox
+                        </a>
+                        <form action="" method="POST" class="inline" onsubmit="return confirm('Hapus alamat <?= e($mb['address']) ?> beserta seluruh email di dalamnya?');">
+                            <?= csrfField() ?>
+                            <input type="hidden" name="action" value="delete">
+                            <input type="hidden" name="mailbox_id" value="<?= (int) $mb['id'] ?>">
+                            <button
+                                type="submit"
+                                class="px-3 py-2 rounded-lg border border-red-300 text-red-600 hover:bg-red-600 hover:text-white text-xs font-semibold transition cursor-pointer"
+                            >
+                                Hapus
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+
+        <!-- Tampilan Desktop (Table) -->
+        <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm">
                 <thead>
                     <tr class="bg-slate-100 text-[#202734]/75 border-b border-slate-200">

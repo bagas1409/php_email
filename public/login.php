@@ -54,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 <body class="min-h-screen bg-[#F3F4F4] text-[#202734] flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-[#F3F4F4] border border-slate-800 rounded-2xl shadow-xl p-8">
+    <div class="w-full max-w-md bg-[#F3F4F4] border border-slate-800 rounded-2xl shadow-xl p-6 sm:p-8">
         <div class="mb-6 text-center">
             <h1 class="text-2xl font-bold tracking-tight text-[#202734]">Masuk ke Akun</h1>
             <p class="mt-1 text-sm text-[#202734]/80">Kelola inbox <span class="text-[#EC5F0A] font-semibold">@payloads.web.id</span> kamu</p>

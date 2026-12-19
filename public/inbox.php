@@ -43,10 +43,10 @@ require_once __DIR__ . '/../includes/header.php';
             <p class="text-sm text-[#202734]/75 mt-1">Email masuk otomatis diperbarui setiap 12 detik.</p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3">
+        <div class="flex flex-col sm:flex-row w-full sm:w-auto items-stretch sm:items-center gap-3">
             <select
                 id="mailboxFilter"
-                class="rounded-lg border border-slate-700 bg-white px-3.5 py-2 text-sm text-[#202734] focus:outline-none focus:ring-2 focus:ring-[#EC5F0A]"
+                class="w-full sm:w-auto rounded-lg border border-slate-700 bg-white px-3.5 py-2 text-sm text-[#202734] focus:outline-none focus:ring-2 focus:ring-[#EC5F0A]"
             >
                 <option value="0">Semua Alamat Email</option>
                 <?php foreach ($mailboxes as $mb): ?>
@@ -59,7 +59,7 @@ require_once __DIR__ . '/../includes/header.php';
             <button
                 type="button"
                 id="btnRefreshInbox"
-                class="px-4 py-2 rounded-lg bg-[#25343F] hover:bg-[#EC5F0A] text-[#F3F4F4] text-sm font-semibold transition cursor-pointer"
+                class="w-full sm:w-auto px-4 py-2 rounded-lg bg-[#25343F] hover:bg-[#EC5F0A] text-[#F3F4F4] text-sm font-semibold transition cursor-pointer"
             >
                 Refresh
             </button>
@@ -73,7 +73,15 @@ require_once __DIR__ . '/../includes/header.php';
     <?php endif; ?>
 
     <div class="bg-white border border-slate-300 rounded-2xl shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
+        <!-- Tampilan Mobile (Card List) -->
+        <div id="inboxMobileList" class="md:hidden divide-y divide-slate-200">
+            <div class="py-8 text-center text-sm text-[#202734]/65">
+                Memuat email...
+            </div>
+        </div>
+
+        <!-- Tampilan Desktop (Table) -->
+        <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm">
                 <thead>
                     <tr class="bg-slate-100 text-[#202734]/75 border-b border-slate-200">
@@ -98,12 +106,12 @@ require_once __DIR__ . '/../includes/header.php';
 </div>
 
 <!-- Modal Baca Detail Email -->
-<div id="messageModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
-    <div class="w-full max-w-3xl bg-[#F3F4F4] border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-        <div class="bg-[#25343F] text-[#F3F4F4] px-6 py-4 flex items-start justify-between gap-4">
+<div id="messageModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-2 sm:p-4">
+    <div class="w-full max-w-3xl bg-[#F3F4F4] border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+        <div class="bg-[#25343F] text-[#F3F4F4] px-4 sm:px-6 py-3.5 sm:py-4 flex items-start justify-between gap-3">
             <div class="min-w-0">
-                <h2 id="modalSubject" class="text-lg font-bold text-white truncate">Subjek Email</h2>
-                <p class="text-xs text-[#F3F4F4]/80 mt-1">
+                <h2 id="modalSubject" class="text-base sm:text-lg font-bold text-white break-words">Subjek Email</h2>
+                <p class="text-xs text-[#F3F4F4]/80 mt-1 break-all">
                     Dari: <span id="modalFrom" class="font-medium text-white"></span> &bull;
                     Kepada: <span id="modalTo" class="font-medium text-[#EC5F0A]"></span>
                 </p>
@@ -112,25 +120,25 @@ require_once __DIR__ . '/../includes/header.php';
             <button
                 type="button"
                 id="btnCloseModal"
-                class="px-3 py-1 rounded-lg bg-[#F3F4F4]/10 hover:bg-red-600 text-white text-sm font-semibold transition cursor-pointer"
+                class="shrink-0 px-3 py-1.5 rounded-lg bg-[#F3F4F4]/10 hover:bg-red-600 text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
             >
                 Tutup
             </button>
         </div>
 
-        <div class="p-6 overflow-y-auto flex-1">
+        <div class="p-4 sm:p-6 overflow-y-auto flex-1">
             <div id="modalHtmlWrapper" class="hidden">
                 <iframe
                     id="modalIframe"
                     sandbox=""
-                    class="w-full min-h-[380px] bg-white rounded-xl border border-slate-300"
+                    class="w-full min-h-[260px] sm:min-h-[380px] bg-white rounded-xl border border-slate-300"
                     title="Isi Email"
                 ></iframe>
             </div>
 
             <pre
                 id="modalTextBody"
-                class="hidden whitespace-pre-wrap break-words font-sans text-sm text-[#202734] bg-white p-5 rounded-xl border border-slate-300"
+                class="hidden whitespace-pre-wrap break-words font-sans text-sm text-[#202734] bg-white p-4 sm:p-5 rounded-xl border border-slate-300"
             ></pre>
         </div>
     </div>
