@@ -278,4 +278,20 @@ require_once __DIR__ . '/../includes/header.php';
     <?php endif; ?>
 </div>
 
+<!-- Adsterra Banner 160x300 -->
+<div class="mt-8 flex justify-center">
+    <div class="overflow-hidden rounded-xl">
+        <script>
+          atOptions = {
+            'key' : 'b3816306824a5e5e74fe6a9c9e823bfd',
+            'format' : 'iframe',
+            'height' : 300,
+            'width' : 160,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bicea.org/22/b3816306824a5e5e74fe6a9c9e823bfd"></script>
+    </div>
+</div>
+
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>

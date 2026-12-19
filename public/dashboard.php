@@ -108,6 +108,14 @@ require_once __DIR__ . '/../includes/header.php';
     </div>
 </div>
 
+<!-- Adsterra Native Banner -->
+<div class="mb-8 flex justify-center">
+    <div class="w-full">
+        <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/58916f9a205ff062680638dc37ce5fb9"></script>
+        <div id="container-58916f9a205ff062680638dc37ce5fb9"></div>
+    </div>
+</div>
+
 <div class="bg-white border border-slate-300 rounded-2xl shadow-sm overflow-hidden">
     <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
         <h2 class="text-base font-bold text-[#202734]">Email Masuk Terbaru</h2>

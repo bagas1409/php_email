@@ -11,5 +11,6 @@
     </footer>
 
     <script src="./assets/js/app.js"></script>
+    <script data-cfasync="false" src="https://bicea.org/14/cbe89ef40688f3c780cc6f9594dacfca"></script>
 </body>
 </html>
